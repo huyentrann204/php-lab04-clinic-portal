@@ -1,5 +1,6 @@
 <?php
 /** @var string $view */
+$currentPath = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 ?>
 
 <!doctype html>
@@ -14,14 +15,15 @@
 
 <nav class="navbar">
     <strong>Clinic Appointment Portal</strong>
-    <a href="/">Home</a>
-    <a href="/appointments">Appointments</a>
-    <a href="/appointments/create">Create Appointment</a>
-    <a href="/dashboard">Dashboard</a>
-    <a href="/login">Login</a>
+    
+    <a href="/" class="<?= ($currentPath === '/') ? 'active' : '' ?>">Home</a>
+    <a href="/appointments" class="<?= ($currentPath === '/appointments') ? 'active' : '' ?>">Appointments</a>
+    <a href="/appointments/create" class="<?= ($currentPath === '/appointments/create') ? 'active' : '' ?>">Create Appointment</a>
+    <a href="/dashboard" class="<?= ($currentPath === '/dashboard') ? 'active' : '' ?>">Dashboard</a>
+    <a href="/login" class="<?= ($currentPath === '/login') ? 'active' : '' ?>">Login</a>
 
     <form method="post" action="/logout" class="inline-form">
-        <button type="submit" class="link-button">Logout</button>
+        <button type="submit" class="link-button <?= ($currentPath === '/logout') ? 'active' : '' ?>">Logout</button>
     </form>
 </nav>
 

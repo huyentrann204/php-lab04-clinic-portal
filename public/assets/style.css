@@ -1,3 +1,6 @@
+/* =========================================
+   RESET & CƠ BẢN
+========================================= */
 * {
     box-sizing: border-box;
 }
@@ -9,9 +12,13 @@ body {
     color: #0f172a;
 }
 
+/* =========================================
+   THANH ĐIỀU HƯỚNG (NAVBAR)
+========================================= */
 .navbar {
     display: flex;
     align-items: center;
+    gap: 18px; /* Tối ưu khoảng cách bằng gap thay vì margin-left */
     padding: 18px 32px;
     background: #0f172a;
     color: white;
@@ -23,15 +30,30 @@ body {
 
 .navbar a,
 .link-button {
-    color: #e2e8f0;
+    color: #94a3b8; /* Chữ mặc định mờ hơn */
     text-decoration: none;
     background: none;
     border: 0;
     cursor: pointer;
     font: inherit;
-    margin-left: 18px;
+    transition: color 0.2s ease; /* Hiệu ứng chuyển màu mượt mà */
 }
 
+/* Hiệu ứng khi rê chuột và trạng thái Active (trang hiện tại) */
+.navbar a:hover,
+.link-button:hover {
+    color: #e2e8f0;
+}
+
+.navbar a.active,
+.link-button.active {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* =========================================
+   BỐ CỤC (LAYOUT & GRID)
+========================================= */
 .container {
     max-width: 1080px;
     margin: 32px auto;
@@ -47,12 +69,28 @@ body {
     box-shadow: 0 8px 24px rgba(15, 23, 42, .06);
 }
 
+.card h2 {
+    font-size: 18px;
+    color: #334155;
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
 }
 
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+/* =========================================
+   BIỂU MẪU (FORMS)
+========================================= */
 .form-group {
     margin-bottom: 16px;
 }
@@ -73,6 +111,12 @@ textarea {
     font-size: 15px;
 }
 
+
+input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
 textarea {
     min-height: 120px;
 }
@@ -83,6 +127,17 @@ textarea {
     margin-top: 4px;
 }
 
+.honeypot {
+    display: none;
+}
+
+.inline-form {
+    display: inline;
+}
+
+/* =========================================
+   THÔNG BÁO (ALERTS) & NÚT BẤM (BUTTONS)
+========================================= */
 .alert {
     padding: 14px 16px;
     border-radius: 12px;
@@ -120,6 +175,9 @@ textarea {
     color: white;
 }
 
+/* =========================================
+   BẢNG & TRẠNG THÁI (TABLES & BADGES)
+========================================= */
 .table {
     width: 100%;
     border-collapse: collapse;
@@ -137,10 +195,46 @@ textarea {
     background: #f1f5f9;
 }
 
-.honeypot {
-    display: none;
+.table-note {
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 14px;
 }
 
-.inline-form {
-    display: inline;
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.status-pending { background: #fef3c7; color: #92400e; }
+.status-confirmed { background: #dbeafe; color: #1d4ed8; }
+.status-completed { background: #dcfce7; color: #166534; }
+.status-cancelled { background: #fee2e2; color: #991b1b; }
+
+/* =========================================
+   RESPONSIVE 
+========================================= */
+@media (max-width: 768px) {
+    .grid, .grid-3 {
+        grid-template-columns: 1fr; /* Thu về 1 cột trên màn hình nhỏ */
+    }
+    
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px;
+    }
+    
+    .navbar a, .link-button {
+        margin-left: 0;
+        margin-top: 8px;
+    }
+    
+    .table {
+        display: block;
+        overflow-x: auto; /* Cuộn ngang bảng nếu màn hình quá hẹp */
+    }
 }

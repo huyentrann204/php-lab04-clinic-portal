@@ -2,6 +2,8 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
+date_default_timezone_set('Asia/Ho_Chi_Minh');
+
 use App\Core\Router;
 use App\Controllers\HomeController;
 use App\Controllers\AppointmentController;
